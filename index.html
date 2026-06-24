@@ -323,9 +323,13 @@
   section { padding: 6rem 4rem; }
 
   .work-intro {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
-    align-items: start; margin-bottom: 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: center; margin-bottom: 2rem;
   }
+
+  /* Center the intro copy and reduce white-space for the work section */
+  #work .work-intro > div:last-child { display: flex; align-items: center; }
+  #work .work-intro .section-lead { text-align: center; margin: 0 auto; }
 
   .work-cards {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
@@ -1258,30 +1262,7 @@
         <input type="email" id="email" name="email" placeholder="you@example.com" required>
       </div>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="preferredDate">Preferred Date</label>
-          <input type="date" id="preferredDate" name="preferred_date" required>
-        </div>
-        <div class="form-group">
-          <label for="preferredTime">Preferred Time</label>
-          <select id="preferredTime" name="preferred_time" required>
-            <option value="">Select a time...</option>
-            <option>9:00 AM</option>
-            <option>9:30 AM</option>
-            <option>10:00 AM</option>
-            <option>10:30 AM</option>
-            <option>11:00 AM</option>
-            <option>11:30 AM</option>
-            <option>2:00 PM</option>
-            <option>2:30 PM</option>
-            <option>3:00 PM</option>
-            <option>3:30 PM</option>
-            <option>4:00 PM</option>
-            <option>4:30 PM</option>
-          </select>
-        </div>
-      </div>
+      <!-- Preferred date/time removed — scheduling handled after request -->
 
       <div class="form-group">
         <label for="role">Your Role</label>
@@ -1355,20 +1336,24 @@ const confirmScreen = document.getElementById('confirmScreen');
 const submitButton = document.getElementById('submitBooking');
 const confirmDetail = document.getElementById('confirmDetail');
 
+// Move accreditations block above booking section (keeps original markup intact)
+const accredBar = document.querySelector('.accred-bar');
+const bookingSection = document.getElementById('booking');
+if (accredBar && bookingSection) bookingSection.parentNode.insertBefore(accredBar, bookingSection);
+
 bookingForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const fn = document.getElementById('firstName').value.trim();
   const ln = document.getElementById('lastName').value.trim();
   const em = document.getElementById('email').value.trim();
-  const date = document.getElementById('preferredDate').value;
-  const time = document.getElementById('preferredTime').value;
+  // preferred date/time removed from form
   const role = document.getElementById('role').value.trim();
   const focus = document.getElementById('focus').value.trim();
   const notes = document.getElementById('notes').value.trim();
 
-  if (!fn || !em || !date || !time) {
-    alert('Please enter your name, email, preferred date, and time.');
+  if (!fn || !em) {
+    alert('Please enter your name and email.');
     return;
   }
 
@@ -1392,7 +1377,7 @@ bookingForm.addEventListener('submit', async (event) => {
     bookingForm.classList.remove('visible');
     confirmScreen.classList.add('visible');
     confirmDetail.innerHTML =
-      `<strong>${fn} ${ln}</strong><br>${em}${role ? `<br>${role}` : ''}${focus ? `<br>${focus}` : ''}${date ? `<br>${new Date(date).toLocaleDateString(undefined, { month:'long', day:'numeric', year:'numeric' })}` : ''}${time ? `<br>${time}` : ''}${notes ? `<br>${notes}` : ''}`;
+      `<strong>${fn} ${ln}</strong><br>${em}${role ? `<br>${role}` : ''}${focus ? `<br>${focus}` : ''}${notes ? `<br>${notes}` : ''}`;
   } catch (error) {
     console.error(error);
     alert('Submission failed. Please email coaching@erinconsulting.co.ke directly.');
@@ -1408,10 +1393,7 @@ function openModal() {
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 
-  const preferredDate = document.getElementById('preferredDate');
-  if (preferredDate) {
-    preferredDate.min = new Date().toISOString().split('T')[0];
-  }
+  // preferredDate handling removed (date field no longer in form)
 
   bookingForm.classList.add('visible');
   confirmScreen.classList.remove('visible');
