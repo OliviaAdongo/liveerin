@@ -4,17 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Erin Consulting – Lead With Clarity, Lead With Intention</title>
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --blue: #0c3263;
-    --yellow: #f5a40a;
-    --black: #000000;
+    --teal-mid: #0d4f88;
+    --teal-light: #4c7cc4;
+    --yellow: #C9A63B;
+    --black: #0d1f26;
     --white: #ffffff;
-    --cream: #f9f6f0;
-    --light-blue: #e8eef5;
+    --cream: #f2f7f8;
+    --light-blue: #e0eef1;
     --font-display: 'Cormorant Garamond', Georgia, serif;
     --font-body: 'Jost', sans-serif;
   }
@@ -43,14 +46,17 @@
   nav.scrolled { box-shadow: 0 2px 24px rgba(12,50,99,0.10); }
 
   .nav-logo {
-    font-family: var(--font-display);
-    font-size: 1.55rem;
-    font-weight: 600;
-    color: var(--blue);
-    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
     text-decoration: none;
   }
-  .nav-logo span { color: var(--blue); }
+  .nav-logo img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+  .nav-logo span { color: var(--teal-mid); }
 
   .nav-links {
     display: flex; gap: 2.5rem; list-style: none;
@@ -68,21 +74,21 @@
   }
   .nav-links a::after {
     content: ''; position: absolute; bottom: -3px; left: 0;
-    width: 0; height: 1.5px; background: var(--yellow);
+    width: 0; height: 1.5px; background: var(--teal-light);
     transition: width 0.3s;
   }
-  .nav-links a:hover { color: var(--yellow); }
+  .nav-links a:hover { color: var(--teal-mid); }
   .nav-links a:hover::after { width: 100%; }
 
   .nav-cta {
-    background: var(--blue); color: var(--white);
+    background: var(--teal-mid); color: var(--white);
     font-family: var(--font-body); font-size: 0.78rem;
     font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
     padding: 0.7rem 1.6rem; text-decoration: none;
-    border: 2px solid var(--blue);
+    border: 2px solid var(--teal-mid);
     transition: background 0.25s, color 0.25s;
   }
-  .nav-cta:hover { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+  .nav-cta:hover { background: var(--yellow); border-color: var(--yellow); color: var(--white); }
 
   .hamburger {
     display: none; flex-direction: column; gap: 5px; cursor: pointer;
@@ -99,7 +105,7 @@
   .mobile-menu {
     display: none; position: fixed; top: 68px; left: 0; right: 0;
     background: var(--white); z-index: 99; padding: 1.5rem 2rem 2rem;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: 2px solid var(--teal-light);
     flex-direction: column; gap: 1.5rem;
     box-shadow: 0 8px 32px rgba(12,50,99,0.12);
   }
@@ -118,7 +124,7 @@
   /* ─── HERO ─── */
   #hero {
     min-height: 100vh;
-    background: var(--blue);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--teal-mid) 100%);
     display: grid; grid-template-columns: 1fr 1fr;
     align-items: center;
     padding: 8rem 4rem 4rem;
@@ -164,14 +170,14 @@
   .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
   .btn-primary {
-    background: var(--yellow); color: var(--black);
+    background: var(--yellow); color: var(--white);
     font-family: var(--font-body); font-size: 0.78rem;
     font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
     padding: 0.9rem 2rem; text-decoration: none;
     border: 2px solid var(--yellow); display: inline-block;
     transition: background 0.25s, color 0.25s;
   }
-  .btn-primary:hover { background: transparent; color: var(--yellow); }
+  .btn-primary:hover { background: transparent; color: var(--yellow); border-color: var(--yellow); }
 
   .btn-secondary {
     background: transparent; color: var(--white);
@@ -184,8 +190,10 @@
   .btn-secondary:hover { border-color: var(--white); }
 
   .hero-stats {
-    display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem;
+    display: flex; align-items: center; justify-content: center;
     position: relative; z-index: 2;
+    min-height: 440px;
+    padding: 1rem 0;
   }
   .stat-card {
     background: rgba(255,255,255,0.06);
@@ -214,9 +222,19 @@
 
   .hero-impact-image {
     position: relative; z-index: 2;
-    width: 100%; height: 100%;
+    width: 100%; max-width: 520px;
     min-height: 380px;
-    display: flex; align-items: stretch;
+    border-radius: 32px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.28);
+    box-shadow: 0 26px 70px rgba(0,0,0,0.14);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-impact-image img,
+  .hero-impact-image .imagehero {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    display: block;
   }
   .impact-img-placeholder {
     width: 100%; background: rgba(255,255,255,0.06);
@@ -240,7 +258,7 @@
 
   /* Accreditation Logos */
   .accred-bar {
-    background: var(--cream);
+    background: var(--white);
     padding: 2.5rem 4rem;
     border-top: 1px solid rgba(12,50,99,0.08);
   }
@@ -276,13 +294,13 @@
     display: inline-block;
     font-family: var(--font-body); font-size: 0.7rem;
     font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
-    color: var(--yellow); margin-bottom: 1rem;
+    color: var(--teal-light); margin-bottom: 1rem;
     position: relative; padding-left: 1.5rem;
   }
   .section-tag::before {
     content: ''; position: absolute; left: 0; top: 50%;
     transform: translateY(-50%); width: 1rem; height: 1.5px;
-    background: var(--yellow);
+    background: var(--teal-light);
   }
 
   .section-title {
@@ -310,7 +328,7 @@
   }
 
   .work-cards {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
   }
 
   .work-card {
@@ -344,7 +362,7 @@
   }
 
   /* ─── HOW WE WORK ─── */
-  #how { background: var(--blue); position: relative; overflow: hidden; }
+  #how { background: var(--teal-mid); position: relative; overflow: hidden; }
   #how::before {
     content: ''; position: absolute; top: -100px; right: -100px;
     width: 500px; height: 500px; border-radius: 50%;
@@ -402,7 +420,7 @@
     box-shadow: 0 8px 32px rgba(12,50,99,0.08);
   }
   .who-card.featured {
-    background: var(--blue); grid-column: 1;
+    background: var(--teal-mid); grid-column: 1;
   }
 
   .who-badge {
@@ -489,7 +507,7 @@
   .coach-role {
     font-family: var(--font-body); font-size: 0.8rem; font-weight: 400;
     letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--yellow); margin-bottom: 2rem;
+    color: var(--teal-light); margin-bottom: 2rem;
   }
 
   .coach-bio {
@@ -665,11 +683,21 @@
   .form-submit:hover { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
 
   .confirm-screen { display: none; text-align: center; padding: 2rem 0; }
-  .confirm-screen.visible { display: block; }
+  .confirm-screen.visible { display: block; animation: successPop 0.45s ease both; }
   .confirm-icon {
     width: 64px; height: 64px; background: var(--yellow);
     border-radius: 50%; display: flex; align-items: center; justify-content: center;
     font-size: 1.8rem; margin: 0 auto 1.5rem;
+    animation: popIn 0.45s ease 0.1s both;
+  }
+  @keyframes successPop {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.4); }
+    70% { opacity: 1; transform: scale(1.1); }
+    100% { transform: scale(1); }
   }
   .confirm-title {
     font-family: var(--font-display); font-size: 2rem; font-weight: 500;
@@ -698,6 +726,12 @@
   .footer-logo {
     font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
     color: var(--white); margin-bottom: 0.8rem; display: block;
+  }
+  .footer-logo img {
+    display: block;
+    width: min(220px, 100%);
+    height: auto;
+    max-width: 100%;
   }
   .footer-logo span { color: var(--yellow); }
   .footer-tagline {
@@ -736,47 +770,200 @@
     transition: opacity 0.7s ease, transform 0.7s ease;
   }
   .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .hero-content.fade-up.visible {
+    animation: heroTextIn 0.85s ease 0.1s both;
+  }
+
+  @keyframes heroTextIn {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
   /* ─── RESPONSIVE ─── */
+
+  /* Tablet landscape */
   @media (max-width: 1100px) {
-    #hero { grid-template-columns: 1fr; padding: 7rem 2.5rem 4rem; }
-    .hero-stats { grid-template-columns: repeat(4,1fr); margin-top: 3rem; }
-    .work-intro { grid-template-columns: 1fr; gap: 2rem; }
-    .process-grid { grid-template-columns: repeat(2,1fr); }
+    nav { padding: 1.2rem 2.5rem; }
+
+    #hero {
+      grid-template-columns: 1fr 1fr;
+      padding: 7rem 2.5rem 4rem;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-impact-image { max-width: 420px; min-height: 320px; }
+
+    section { padding: 5rem 2.5rem; }
+    #booking { padding: 5rem 2.5rem; }
+
+    .work-intro { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 3rem; }
+    .work-cards { grid-template-columns: repeat(2, 1fr); }
+
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
     .process-step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .coach-inner { grid-template-columns: 1fr; gap: 3rem; }
-    .coach-photo-wrap { max-width: 360px; }
-    footer { grid-template-columns: 1fr 1fr; }
-  }
+    .process-step:nth-child(even) { border-right: none; }
+    .process-step:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.1); }
 
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links, .nav-cta { display: none; }
-    .hamburger { display: flex; }
-
-    section { padding: 4rem 1.5rem; }
-    #hero { padding: 6rem 1.5rem 3rem; }
-    .hero-stats { grid-template-columns: repeat(2,1fr); gap: 1rem; }
-
-    .work-cards { grid-template-columns: 1fr; }
-    .process-grid { grid-template-columns: 1fr; }
-    .who-grid { grid-template-columns: 1fr; }
+    .who-grid { grid-template-columns: repeat(2, 1fr); }
     .who-card.featured { grid-column: 1; }
 
-    #booking { padding: 4rem 1.5rem; }
-    footer { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem 2rem; }
-    .footer-bottom { padding: 1.2rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .coach-inner { grid-template-columns: 320px 1fr; gap: 3.5rem; }
 
-    .modal { padding: 1.5rem; }
-    .form-row { grid-template-columns: 1fr; }
-    .slots-grid { grid-template-columns: repeat(2,1fr); }
+    footer { grid-template-columns: 1fr 1fr; gap: 2.5rem; padding: 3rem 2.5rem 2rem; }
+    .footer-bottom { padding: 1.2rem 2.5rem; }
+
+    .accred-bar { padding: 2rem 2.5rem; }
+    .accred-logos { gap: 2rem; }
   }
 
+  /* Tablet portrait */
+  @media (max-width: 900px) {
+    #hero {
+      grid-template-columns: 1fr;
+      padding: 7rem 2rem 4rem;
+      min-height: auto;
+    }
+    .hero-content { order: 1; }
+    .hero-stats { order: 2; width: 100%; }
+    .hero-impact-image {
+      max-width: 100%;
+      min-height: 340px;
+      max-height: 440px;
+    }
+    .hero-impact-image img {
+      object-position: center 20%;
+    }
+
+    .coach-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .coach-photo-wrap {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .coach-photo-placeholder {
+      aspect-ratio: 4/5;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    /* Nav */
+    nav { padding: 1rem 1.25rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .nav-logo img { height: 38px !important; }
+
+    /* Sections */
+    section { padding: 3.5rem 1.25rem; }
+    #booking { padding: 3.5rem 1.25rem; }
+    #hero {
+      padding: 5.5rem 1.25rem 3rem;
+      gap: 2rem;
+    }
+
+    /* Hero image */
+    .hero-impact-image {
+      max-width: 100%;
+      min-height: 260px;
+      max-height: 360px;
+    }
+    .hero-impact-image img {
+      object-position: center 15%;
+    }
+
+    /* Hero text */
+    .hero-sub { max-width: 100%; }
+    .hero-actions { flex-direction: column; gap: 0.75rem; }
+    .btn-primary, .btn-secondary { text-align: center; width: 100%; }
+
+    /* Work */
+    .work-intro { gap: 1.5rem; margin-bottom: 2rem; }
+    .work-cards { grid-template-columns: 1fr; gap: 2px; }
+    .work-card { padding: 2rem 1.5rem; }
+
+    /* Process */
+    .process-grid { grid-template-columns: 1fr; border: none; }
+    .process-step {
+      border-right: none !important;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem 1.5rem;
+    }
+    .process-step:last-child { border-bottom: none; }
+
+    /* Who */
+    .who-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .who-card.featured { grid-column: 1; }
+    .who-card { padding: 2rem 1.5rem; }
+
+    /* Coach */
+    .coach-inner { gap: 2rem; }
+    .coach-photo-wrap { max-width: 280px; margin: 0 auto; }
+    .coach-photo-placeholder { aspect-ratio: 1/1; }
+    .coach-name { font-size: 2.2rem; }
+    .coach-bio { font-size: 0.9rem; }
+
+    /* Accreditations */
+    .accred-bar { padding: 1.8rem 1.25rem; }
+    .accred-logos { gap: 1.2rem; justify-content: center; }
+    .accred-logo-item img { height: 48px; }
+
+    /* Booking */
+    .booking-title { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+
+    /* Footer */
+    footer {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 2.5rem 1.25rem 1.5rem;
+    }
+    .footer-bottom {
+      padding: 1rem 1.25rem;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal { padding: 1.5rem; }
+    .modal-title { font-size: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .slots-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Small mobile */
   @media (max-width: 480px) {
-    .hero-title { font-size: 2.4rem; }
-    .hero-actions { flex-direction: column; }
-    .btn-primary, .btn-secondary { text-align: center; }
-    .stat-num { font-size: 2.5rem; }
+    nav { padding: 0.9rem 1rem; }
+    .nav-logo img { height: 34px !important; }
+
+    #hero { padding: 5rem 1rem 2.5rem; }
+    section { padding: 3rem 1rem; }
+    #booking { padding: 3rem 1rem; }
+    .accred-bar { padding: 1.5rem 1rem; }
+
+    .hero-title { font-size: clamp(2rem, 8vw, 2.8rem); }
+    .section-title { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+
+    .hero-impact-image { min-height: 220px; max-height: 300px; }
+
+    .work-card { padding: 1.5rem 1.25rem; }
+    .process-step { padding: 1.8rem 1.25rem; }
+    .who-card { padding: 1.5rem 1.25rem; }
+
+    .coach-photo-wrap { max-width: 240px; }
+    .coach-name { font-size: 1.9rem; }
+
+    .accred-logos { gap: 1rem; }
+    .accred-logo-item img { height: 40px; }
+
+    .modal { padding: 1.25rem; }
+    .slots-grid { grid-template-columns: 1fr 1fr; }
+
+    footer { padding: 2rem 1rem 1.5rem; }
+    .footer-bottom { padding: 1rem; }
+
+    .mobile-menu { top: 60px; }
   }
 </style>
 </head>
@@ -784,7 +971,7 @@
 
 <!-- NAV -->
 <nav id="mainNav">
-  <a class="nav-logo" href="#hero">Erin <span>Consulting</span></a>
+  <a class="nav-logo" href="#hero"><img src="logo.png" alt="Erin Consulting logo"></a>
   <ul class="nav-links">
     <li><a href="#work">Our Work</a></li>
     <li><a href="#how">How We Work</a></li>
@@ -825,11 +1012,7 @@
 
   <div class="hero-stats fade-up" style="transition-delay:0.2s">
     <div class="hero-impact-image">
-      <div class="impact-img-placeholder">
-       
-        <!-- <span class="impact-img-sub">Replace src with your photo</span> -->
-         <img src="CJ-21.jpg" alt="Our Impact" >
-      </div>
+      <img src="hero1.png"  class="imagehero"/>
     </div>
   </div>
 
@@ -866,7 +1049,7 @@
 <section id="work">  <div class="work-intro fade-up">
     <div>
       <span class="section-tag">Our Work</span>
-      <h2 class="section-title">We Have<br>2 Key <em>Focus Areas</em></h2>
+      <h2 class="section-title">We Have<br>3 Key <em>Focus Areas</em></h2>
     </div>
     <div>
       <p class="section-lead">
@@ -878,16 +1061,23 @@
   <div class="work-cards fade-up">
     <div class="work-card">
       <div class="work-card-num">01</div>
-      <h3 class="work-card-title">Leadership Coaching &amp; Team Coaching</h3>
+      <h3 class="work-card-title">1:1 Coaching</h3>
       <p class="work-card-text">
-        Empowering leaders to grow, and organisations to thrive. Whether you're navigating a transition, stepping into your power, or evolving how you lead — this is a space to do that. We partner with teams to surface dynamics, strengthen trust, and build the shared practices needed to collaborate and perform at their collective best.
+        We partner with leaders and organisations at pivotal moments — helping individuals lead with greater clarity and confidence, and equipping teams to work together more effectively. Whether you're navigating a transition, stepping into your power, or evolving how you lead, this is a space to do that.
       </p>
     </div>
     <div class="work-card">
       <div class="work-card-num">02</div>
+      <h3 class="work-card-title">Group &amp; Team Coaching</h3>
+      <p class="work-card-text">
+        We partner with teams within organisations to surface dynamics, strengthen trust, and build the shared practices needed to collaborate and perform at their collective best.
+      </p>
+    </div>
+    <div class="work-card">
+      <div class="work-card-num">03</div>
       <h3 class="work-card-title">Leadership Training</h3>
       <p class="work-card-text">
-        Co-creating solutions for your organisation. We partner with organisations to design and deliver leadership development programmes grounded in your culture, your challenges, and your strategic goals. Every engagement is co-created — no off-the-shelf solutions.
+        We partner with organisations to design and deliver leadership development programmes grounded in your culture, your challenges, and your strategic goals. Every engagement is co-created — no off-the-shelf solutions.
       </p>
     </div>
   </div>
@@ -963,15 +1153,11 @@
 
 <!-- LEAD COACH -->
 <section id="coach">
-  <span class="section-tag fade-up">Lead Coach</span>
+  <span class="section-tag fade-up">Meet Catherine</span>
   <div class="coach-inner">
     <div class="coach-photo-wrap fade-up">
       <div class="coach-photo-placeholder">
-        <!-- <svg viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg"> -->
-          <ellipse cx="100" cy="80" rx="50" ry="55" fill="white"/>
-          <ellipse cx="100" cy="220" rx="90" ry="70" fill="white"/>
-         <img src="CJ-21.jpg" alt="Our Impact" height="100%" width="100%" style="object-fit:cover;object-position:top"/>
-        </svg>
+        <img src="CJ-21-removebg-preview.png" alt="Catherine Tole" />
         <div class="coach-initials">CT</div>
       </div>
       <div class="coach-photo-accent"></div>
@@ -979,10 +1165,10 @@
 
     <div class="fade-up" style="transition-delay:0.15s">
       <h2 class="coach-name">Catherine Tole</h2>
-      <p class="coach-role">Leadership, Group and Team Coach (ICF, PCC)</p>
+      <p class="coach-role">ICF Professional Certified Coach (PCC)</p>
 
       <p class="coach-bio">
-        Catherine is a PCC-certified executive, group, and team coach who works with leaders across different regions of the world. She partners primarily with mid- and senior-level organisational leaders, helping them strengthen their leadership presence, navigate transitions, and lead with greater awareness and impact.
+        Catherine is an ICF credentialed Professional Certified Coach (PCC), a Certified Professional Group and Team coach and a Genos Certified Emotional Intelligence Coach. She works with leaders across different regions of the world and partners primarily with mid- and senior-level organisational leaders, helping them strengthen their leadership presence, navigate transitions, and lead with greater awareness and impact.
       </p>
       <p class="coach-bio">
         Catherine has a particular passion for working with women leaders who find themselves at a turning point in their journey — women who have achieved much, yet are asking deeper questions about meaning, legacy, and what the next chapter of leadership looks like. Through coaching, she creates a reflective space that enables leaders to gain clarity, challenge limiting beliefs, and step into their next level of growth.
@@ -1014,8 +1200,7 @@
 <!-- FOOTER -->
 <footer>
   <div>
-    <!-- <span class="footer-logo">Erin <span>Consulting</span></span> -->
-     <img src="logo.png" alt="Our Impact" class="header-logo">
+    <span class="footer-logo">Erin <span>Consultation</span></span>
     <p class="footer-tagline">Lead with clarity,<br>lead with intention.</p>
   </div>
   <div>
@@ -1036,65 +1221,76 @@
   </div>
 </footer>
 <div class="footer-bottom">
-  <span class="footer-copy">© 2025 Erin Consulting. All rights reserved.</span>
+  <span class="footer-copy">© <span id="year"></span> Erin Consulting. All rights reserved.</span>
   <span class="footer-copy">Designed with intentionality.</span>
 </div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 <!-- BOOKING MODAL -->
 <div class="modal-overlay" id="bookingModal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button class="modal-close" id="closeModal" aria-label="Close">×</button>
 
-    <div id="calendarView">
+    <form class="booking-form" id="bookingForm" method="POST">
+      <input type="hidden" name="access_key" value="1296a4ca-2a25-4eca-b786-a9aa7a5b5553">
+      <input type="hidden" name="subject" value="Discovery Call Request">
+      <input type="hidden" name="redirect" value="">
+
       <h2 class="modal-title" id="modalTitle">Book a Discovery Call</h2>
-      <p class="modal-sub">30-minute clarity call — no commitment required. Select a date to get started.</p>
+      <p class="modal-sub">Fill out this form and submit your request. We'll contact you to confirm a time.</p>
 
-      <div class="cal-nav">
-        <button class="cal-arrow" id="prevMonth">&#8592;</button>
-        <span class="cal-month" id="calMonthLabel"></span>
-        <button class="cal-arrow" id="nextMonth">&#8594;</button>
-      </div>
-
-      <div class="cal-grid" id="calGrid">
-        <div class="cal-day-header">Mon</div>
-        <div class="cal-day-header">Tue</div>
-        <div class="cal-day-header">Wed</div>
-        <div class="cal-day-header">Thu</div>
-        <div class="cal-day-header">Fri</div>
-        <div class="cal-day-header">Sat</div>
-        <div class="cal-day-header">Sun</div>
-      </div>
-
-      <div class="time-slots" id="timeSlots">
-        <p class="time-slots-title">Available Times</p>
-        <div class="slots-grid" id="slotsGrid"></div>
-      </div>
-    </div>
-
-    <div class="booking-form" id="bookingForm">
-      <h2 class="modal-title">Your Details</h2>
-      <p class="modal-sub" id="selectedSummary"></p>
       <div class="form-row">
         <div class="form-group">
           <label for="firstName">First Name</label>
-          <input type="text" id="firstName" placeholder="Catherine">
+          <input type="text" id="firstName" name="first_name" placeholder="Catherine" required>
         </div>
         <div class="form-group">
           <label for="lastName">Last Name</label>
-          <input type="text" id="lastName" placeholder="Tole">
+          <input type="text" id="lastName" name="last_name" placeholder="Tole">
         </div>
       </div>
+
       <div class="form-group">
         <label for="email">Email Address</label>
-        <input type="email" id="email" placeholder="you@example.com">
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
       </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="preferredDate">Preferred Date</label>
+          <input type="date" id="preferredDate" name="preferred_date" required>
+        </div>
+        <div class="form-group">
+          <label for="preferredTime">Preferred Time</label>
+          <select id="preferredTime" name="preferred_time" required>
+            <option value="">Select a time...</option>
+            <option>9:00 AM</option>
+            <option>9:30 AM</option>
+            <option>10:00 AM</option>
+            <option>10:30 AM</option>
+            <option>11:00 AM</option>
+            <option>11:30 AM</option>
+            <option>2:00 PM</option>
+            <option>2:30 PM</option>
+            <option>3:00 PM</option>
+            <option>3:30 PM</option>
+            <option>4:00 PM</option>
+            <option>4:30 PM</option>
+          </select>
+        </div>
+      </div>
+
       <div class="form-group">
         <label for="role">Your Role</label>
-        <input type="text" id="role" placeholder="Senior Manager, Director, etc.">
+        <input type="text" id="role" name="role" placeholder="Senior Manager, Director, etc.">
       </div>
+
       <div class="form-group">
         <label for="focus">What brings you here?</label>
-        <select id="focus">
+        <select id="focus" name="focus">
           <option value="">Select a focus area...</option>
           <option>Leadership Coaching</option>
           <option>Team Coaching</option>
@@ -1103,22 +1299,24 @@
           <option>Leadership Training for my Organisation</option>
         </select>
       </div>
+
       <div class="form-group">
         <label for="notes">Anything you'd like to share ahead of the call?</label>
-        <textarea id="notes" placeholder="A brief context is always helpful..."></textarea>
+        <textarea id="notes" name="notes" placeholder="A brief context is always helpful..."></textarea>
       </div>
-      <button class="form-submit" id="submitBooking">Confirm My Booking</button>
+
+      <button class="form-submit" id="submitBooking" type="submit">Send Request</button>
       <p style="font-size:0.75rem;color:#888;text-align:center;margin-top:0.8rem;font-family:var(--font-body)">
-        By booking, you'll receive a confirmation at coaching@erinconsulting.co.ke
+        Your request will be sent directly and you will stay on this page.
       </p>
-    </div>
+    </form>
 
     <div class="confirm-screen" id="confirmScreen">
       <div class="confirm-icon">✓</div>
-      <h2 class="confirm-title">You're booked!</h2>
-      <p class="confirm-text">A confirmation has been sent to your email. Catherine looks forward to speaking with you.</p>
+      <h2 class="confirm-title">Request received</h2>
+      <p class="confirm-text">Thank you! Your discovery call request has been submitted.</p>
       <div class="confirm-detail" id="confirmDetail"></div>
-      <p class="confirm-text" style="margin-top:1rem">If you need to reschedule, reach out at <a href="mailto:coaching@erinconsulting.co.ke" style="color:var(--blue)">coaching@erinconsulting.co.ke</a></p>
+      <p class="confirm-text" style="margin-top:1rem">If you want, you can also email <a href="mailto:coaching@erinconsulting.co.ke" style="color:var(--blue)">coaching@erinconsulting.co.ke</a></p>
     </div>
   </div>
 </div>
@@ -1151,140 +1349,57 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-/* ─── CALENDAR ─── */
-let currentDate = new Date();
-let selectedDate = null;
-let selectedSlot = null;
+/* ─── CONTACT FORM ─── */
+const bookingForm = document.getElementById('bookingForm');
+const confirmScreen = document.getElementById('confirmScreen');
+const submitButton = document.getElementById('submitBooking');
+const confirmDetail = document.getElementById('confirmDetail');
 
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const SLOTS = ['9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','2:00 PM','2:30 PM','3:00 PM','3:30 PM','4:00 PM','4:30 PM'];
-// Randomly unavailable slots for realism
-const BOOKED = {};
+bookingForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
 
-function getBooked(dateStr) {
-  if (!BOOKED[dateStr]) {
-    BOOKED[dateStr] = SLOTS.filter(() => Math.random() < 0.35);
-  }
-  return BOOKED[dateStr];
-}
-
-function buildCalendar() {
-  const grid = document.getElementById('calGrid');
-  const label = document.getElementById('calMonthLabel');
-  const headers = Array.from(grid.querySelectorAll('.cal-day-header'));
-  grid.innerHTML = '';
-  headers.forEach(h => grid.appendChild(h));
-
-  const year = currentDate.getFullYear();
-  const month = currentDate.getMonth();
-  label.textContent = `${MONTHS[month]} ${year}`;
-
-  const firstDay = new Date(year, month, 1).getDay();
-  const offset = (firstDay === 0) ? 6 : firstDay - 1; // Mon-start
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const today = new Date(); today.setHours(0,0,0,0);
-
-  for (let i = 0; i < offset; i++) {
-    const empty = document.createElement('div');
-    empty.className = 'cal-day empty';
-    grid.appendChild(empty);
-  }
-
-  for (let d = 1; d <= daysInMonth; d++) {
-    const cell = document.createElement('div');
-    const thisDate = new Date(year, month, d);
-    const isPast = thisDate < today;
-    const isWeekend = thisDate.getDay() === 0 || thisDate.getDay() === 6;
-    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const isToday = thisDate.getTime() === today.getTime();
-
-    cell.textContent = d;
-    if (isPast || isWeekend) {
-      cell.className = 'cal-day disabled';
-    } else {
-      cell.className = 'cal-day available';
-      if (isToday) cell.classList.add('today');
-      if (selectedDate === dateStr) cell.classList.add('selected');
-      cell.addEventListener('click', () => selectDate(dateStr, d));
-    }
-    grid.appendChild(cell);
-  }
-}
-
-function selectDate(dateStr, d) {
-  selectedDate = dateStr;
-  selectedSlot = null;
-  buildCalendar();
-  showSlots(dateStr);
-}
-
-function showSlots(dateStr) {
-  const slotsDiv = document.getElementById('timeSlots');
-  const grid = document.getElementById('slotsGrid');
-  const booked = getBooked(dateStr);
-  grid.innerHTML = '';
-  slotsDiv.classList.add('visible');
-
-  SLOTS.forEach(slot => {
-    const btn = document.createElement('div');
-    btn.className = 'slot' + (booked.includes(slot) ? ' disabled' : '');
-    btn.textContent = slot;
-    if (!booked.includes(slot)) {
-      btn.style.cursor = 'pointer';
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
-        btn.classList.add('selected');
-        selectedSlot = slot;
-        setTimeout(showForm, 300);
-      });
-    } else {
-      btn.style.opacity = '0.35';
-      btn.style.cursor = 'not-allowed';
-    }
-    grid.appendChild(btn);
-  });
-}
-
-function showForm() {
-  document.getElementById('calendarView').style.display = 'none';
-  const form = document.getElementById('bookingForm');
-  form.classList.add('visible');
-  const [year, month, day] = selectedDate.split('-');
-  document.getElementById('selectedSummary').textContent =
-    `📅  ${MONTHS[parseInt(month)-1]} ${parseInt(day)}, ${year}  ·  ${selectedSlot}  ·  30 min Clarity Call`;
-}
-
-document.getElementById('prevMonth').addEventListener('click', () => {
-  currentDate.setMonth(currentDate.getMonth() - 1);
-  buildCalendar();
-  document.getElementById('timeSlots').classList.remove('visible');
-});
-document.getElementById('nextMonth').addEventListener('click', () => {
-  currentDate.setMonth(currentDate.getMonth() + 1);
-  buildCalendar();
-  document.getElementById('timeSlots').classList.remove('visible');
-});
-
-/* ─── FORM SUBMIT ─── */
-document.getElementById('submitBooking').addEventListener('click', () => {
   const fn = document.getElementById('firstName').value.trim();
   const ln = document.getElementById('lastName').value.trim();
   const em = document.getElementById('email').value.trim();
-  if (!fn || !em) {
-    alert('Please enter your first name and email address.');
+  const date = document.getElementById('preferredDate').value;
+  const time = document.getElementById('preferredTime').value;
+  const role = document.getElementById('role').value.trim();
+  const focus = document.getElementById('focus').value.trim();
+  const notes = document.getElementById('notes').value.trim();
+
+  if (!fn || !em || !date || !time) {
+    alert('Please enter your name, email, preferred date, and time.');
     return;
   }
-  document.getElementById('bookingForm').classList.remove('visible');
-  const confirm = document.getElementById('confirmScreen');
-  confirm.classList.add('visible');
-  const [year, month, day] = selectedDate.split('-');
-  document.getElementById('confirmDetail').innerHTML =
-    `<strong>${fn} ${ln}</strong><br>${em}<br><br>
-    📅 ${MONTHS[parseInt(month)-1]} ${parseInt(day)}, ${year}<br>
-    🕐 ${selectedSlot} · 30 Minutes<br>
-    📞 Discovery Clarity Call with Catherine Tole`;
-  // In production, send to hello@erinconsulting.com via your backend
-  window.location.href = `mailto:coaching@erinconsulting.co.ke?subject=Discovery Call Request – ${fn} ${ln}&body=Name: ${fn} ${ln}%0AEmail: ${em}%0ADate: ${selectedDate}%0ATime: ${selectedSlot}`;
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Sending...';
+
+  const formData = new FormData(bookingForm);
+  formData.set('subject', `Discovery Call Request – ${fn} ${ln}`);
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData,
+    });
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'Unable to submit the form.');
+    }
+
+    bookingForm.classList.remove('visible');
+    confirmScreen.classList.add('visible');
+    confirmDetail.innerHTML =
+      `<strong>${fn} ${ln}</strong><br>${em}${role ? `<br>${role}` : ''}${focus ? `<br>${focus}` : ''}${date ? `<br>${new Date(date).toLocaleDateString(undefined, { month:'long', day:'numeric', year:'numeric' })}` : ''}${time ? `<br>${time}` : ''}${notes ? `<br>${notes}` : ''}`;
+  } catch (error) {
+    console.error(error);
+    alert('Submission failed. Please email coaching@erinconsulting.co.ke directly.');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Send Request';
+  }
 });
 
 /* ─── MODAL OPEN/CLOSE ─── */
@@ -1292,13 +1407,18 @@ function openModal() {
   const modal = document.getElementById('bookingModal');
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
-  buildCalendar();
-  // Reset
-  document.getElementById('calendarView').style.display = '';
-  document.getElementById('bookingForm').classList.remove('visible');
-  document.getElementById('confirmScreen').classList.remove('visible');
-  document.getElementById('timeSlots').classList.remove('visible');
-  selectedDate = null; selectedSlot = null;
+
+  const preferredDate = document.getElementById('preferredDate');
+  if (preferredDate) {
+    preferredDate.min = new Date().toISOString().split('T')[0];
+  }
+
+  bookingForm.classList.add('visible');
+  confirmScreen.classList.remove('visible');
+  submitButton.disabled = false;
+  submitButton.textContent = 'Send Request';
+  bookingForm.reset();
+  confirmDetail.innerHTML = '';
 }
 
 function closeModal() {
