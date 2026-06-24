@@ -269,15 +269,29 @@
   }
   .accred-logos {
     display: flex; align-items: center; justify-content: center;
-    gap: 3rem; flex-wrap: wrap;
+    gap: 2.5rem; flex-wrap: wrap;
   }
   .accred-logo-item {
     display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    flex: 0 1 160px;
   }
   .accred-logo-item img {
-    height: 64px; width: auto; object-fit: contain;
-    filter: grayscale(20%); opacity: 0.85;
-    transition: opacity 0.2s, filter 0.2s;
+    max-height: 88px; max-width: 160px; height: auto; width: auto; object-fit: contain;
+    filter: grayscale(20%); opacity: 0.95;
+    transition: opacity 0.2s, filter 0.2s, transform 0.18s;
+  }
+  .accred-logo-item img:hover { transform: translateY(-3px); }
+
+  /* Responsive sizing for accreditation logos */
+  @media (max-width: 900px) {
+    .accred-logos { gap: 2rem; }
+    .accred-logo-item { flex: 0 1 140px; }
+    .accred-logo-item img { max-height: 72px; max-width: 140px; }
+  }
+  @media (max-width: 480px) {
+    .accred-logos { gap: 1.25rem; }
+    .accred-logo-item { flex: 0 1 120px; }
+    .accred-logo-item img { max-height: 56px; max-width: 120px; }
   }
   .accred-logo-item img:hover { opacity: 1; filter: grayscale(0%); }
   .accred-logo-placeholder {
@@ -322,9 +336,13 @@
   /* ─── SECTION BASE ─── */
   section { padding: 6rem 4rem; }
 
+  /* Reduce whitespace specifically for the work section and center its content */
+  #work { padding-top: 2.5rem; padding-bottom: 2.25rem; }
+
   .work-intro {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
-    align-items: center; margin-bottom: 2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+    align-items: center; margin-bottom: 1rem;
+    align-items: center;
   }
 
   /* Center the intro copy and reduce white-space for the work section */
@@ -1046,6 +1064,9 @@
     <div class="accred-logo-item">
       <img src="data:image/png;base64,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" alt="The Five Behaviors Certified Practitioner">
     </div>
+    <div class="accred-logo-item">
+      <img src="prosci.png" alt="Prosci Certified Practitioner">
+    </div>
   </div>
 </div>
 
@@ -1169,7 +1190,7 @@
 
     <div class="fade-up" style="transition-delay:0.15s">
       <h2 class="coach-name">Catherine Tole</h2>
-      <p class="coach-role">ICF Professional Certified Coach (PCC)</p>
+      <p class="coach-role">LEAD COACH</p>
 
       <p class="coach-bio">
         Catherine is an ICF credentialed Professional Certified Coach (PCC), a Certified Professional Group and Team coach and a Genos Certified Emotional Intelligence Coach. She works with leaders across different regions of the world and partners primarily with mid- and senior-level organisational leaders, helping them strengthen their leadership presence, navigate transitions, and lead with greater awareness and impact.
